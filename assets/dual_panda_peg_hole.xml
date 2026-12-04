@@ -1,0 +1,327 @@
+<mujoco model="dual_panda_peg_hole">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast" cone="elliptic" impratio="5"/>
+
+  <visual>
+    <headlight diffuse="0.72 0.72 0.74" ambient="0.36 0.36 0.40" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.10 0.12 0.16 1"/>
+    <global azimuth="140" elevation="-20"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.15 0.19 0.25" rgb2="0.06 0.08 0.11" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.22 0.25 0.30" rgb2="0.17 0.20 0.24"/>
+    <material name="grid_mat" texture="grid" texrepeat="6 6" reflectance="0.08"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.8 -0.6 2.0" dir="-0.3 0.2 -1" directional="true" diffuse="0.85 0.85 0.85"/>
+    <geom name="floor" type="plane" size="1.8 1.8 0.05" material="grid_mat" contype="1" conaffinity="1"/>
+
+    <!-- 7-DOF Franka Emika Panda (A) - Exact Craig Modified DH Chain -->
+    <body name="panda_a_link0" pos="0 0.52 0" quat="0.707106781187 0 0 -0.707106781187">
+      <geom name="panda_a_base_pedestal" type="cylinder" fromto="0 0 0 0 0 0.14" size="0.075" rgba="0.22 0.24 0.27 1" contype="0" conaffinity="0"/>
+      <geom name="panda_a_link0_col" type="capsule" fromto="0 0 0.12 0 0 0.333" size="0.062" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+      <body name="panda_a_link1" pos="0 0 0.333" quat="1 0 0 0">
+        <inertial pos="0 -0.03 -0.07" mass="4.0" diaginertia="0.03 0.03 0.01"/>
+        <joint name="panda_a_joint1" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="1.5" armature="0.1"/>
+        <geom type="sphere" pos="0 0 0" size="0.064" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+        <geom type="capsule" fromto="0 0 -0.10 0 0 0" size="0.058" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+        <body name="panda_a_link2" pos="0 0 0" quat="0.7071067811865476 -0.7071067811865476 0 0">
+          <inertial pos="0 -0.10 0" mass="3.5" diaginertia="0.025 0.01 0.025"/>
+          <joint name="panda_a_joint2" type="hinge" axis="0 0 1" range="-1.7628 1.7628" damping="1.5" armature="0.1"/>
+          <geom type="cylinder" fromto="0 0 -0.055 0 0 0.055" size="0.06" rgba="0.18 0.48 0.82 1" contype="0" conaffinity="0"/>
+          <geom type="capsule" fromto="0 0 0 0 -0.22 0" size="0.055" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+          <body name="panda_a_link3" pos="0 -0.316 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+            <inertial pos="0.04 0 -0.08" mass="3.2" diaginertia="0.02 0.02 0.008"/>
+            <joint name="panda_a_joint3" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="1.2" armature="0.08"/>
+            <geom type="capsule" fromto="0 0 -0.12 0.0825 0 0" size="0.052" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+            <site name="elbow_site_a" pos="0.04 0 0" size="0.015" rgba="0.18 0.48 0.82 1"/>
+            <body name="panda_a_link4" pos="0.0825 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+              <inertial pos="-0.04 0.12 0" mass="3.0" diaginertia="0.02 0.008 0.02"/>
+              <joint name="panda_a_joint4" type="hinge" axis="0 0 1" range="-3.0718 -0.0698" damping="1.2" armature="0.08"/>
+              <geom type="cylinder" fromto="0 0 -0.05 0 0 0.05" size="0.054" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+              <geom type="capsule" fromto="0 0 0 -0.0825 0.20 0" size="0.05" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+              <body name="panda_a_link5" pos="-0.0825 0.384 0" quat="0.7071067811865476 -0.7071067811865476 0 0">
+                <inertial pos="0 0 -0.12" mass="2.2" diaginertia="0.015 0.015 0.005"/>
+                <joint name="panda_a_joint5" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="0.8" armature="0.05"/>
+                <geom type="capsule" fromto="0 0 -0.18 0 0 0" size="0.045" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+                <body name="panda_a_link6" pos="0 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+                  <inertial pos="0.04 0 0" mass="1.5" diaginertia="0.005 0.005 0.004"/>
+                  <joint name="panda_a_joint6" type="hinge" axis="0 0 1" range="-0.0175 3.7525" damping="0.6" armature="0.04"/>
+                  <geom type="cylinder" fromto="0 0 -0.042 0 0 0.042" size="0.046" rgba="0.18 0.48 0.82 1" contype="0" conaffinity="0"/>
+                  <geom type="capsule" fromto="0 0 0 0.088 0 0" size="0.042" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+                  <body name="panda_a_link7" pos="0.088 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+                    <inertial pos="0 0 0.10" mass="1.2" diaginertia="0.004 0.004 0.003"/>
+                    <joint name="panda_a_joint7" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="0.5" armature="0.03"/>
+                    <!-- Wrist flange & parallel-jaw Franka Hand -->
+                    <geom type="cylinder" fromto="0 0 0 0 0 0.107" size="0.04" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+                    <body name="panda_a_hand" pos="0 0 0.107" quat="0.9238795325112867 0 0 -0.3826834323650898">
+                      <geom type="box" pos="0 0 0.028" size="0.032 0.068 0.026" rgba="0.88 0.89 0.91 1" contype="0" conaffinity="0"/>
+                      <geom type="box" pos="0 +0.022 0.080" size="0.010 0.007 0.026" rgba="0.20 0.22 0.25 1" contype="0" conaffinity="0"/>
+                      <geom type="box" pos="0 -0.022 0.080" size="0.010 0.007 0.026" rgba="0.20 0.22 0.25 1" contype="0" conaffinity="0"/>
+                    </body>
+                    <!-- Exact analytical FK TCP site at z = 0.2104 m, yaw = -pi/4 -->
+                    <site name="ee_site_a" pos="0 0 0.2104" quat="0.9238795325112867 0 0 -0.3826834323650898" size="0.012" rgba="0.1 0.9 0.3 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- 7-DOF Franka Emika Panda (B) - Exact Craig Modified DH Chain -->
+    <body name="panda_b_link0" pos="0 -0.52 0" quat="0.707106781187 0 0 0.707106781187">
+      <geom name="panda_b_base_pedestal" type="cylinder" fromto="0 0 0 0 0 0.14" size="0.075" rgba="0.22 0.24 0.27 1" contype="0" conaffinity="0"/>
+      <geom name="panda_b_link0_col" type="capsule" fromto="0 0 0.12 0 0 0.333" size="0.062" rgba="0.90 0.93 0.97 1" contype="0" conaffinity="0"/>
+      <body name="panda_b_link1" pos="0 0 0.333" quat="1 0 0 0">
+        <inertial pos="0 -0.03 -0.07" mass="4.0" diaginertia="0.03 0.03 0.01"/>
+        <joint name="panda_b_joint1" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="1.5" armature="0.1"/>
+        <geom type="sphere" pos="0 0 0" size="0.064" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+        <geom type="capsule" fromto="0 0 -0.10 0 0 0" size="0.058" rgba="0.90 0.93 0.97 1" contype="0" conaffinity="0"/>
+        <body name="panda_b_link2" pos="0 0 0" quat="0.7071067811865476 -0.7071067811865476 0 0">
+          <inertial pos="0 -0.10 0" mass="3.5" diaginertia="0.025 0.01 0.025"/>
+          <joint name="panda_b_joint2" type="hinge" axis="0 0 1" range="-1.7628 1.7628" damping="1.5" armature="0.1"/>
+          <geom type="cylinder" fromto="0 0 -0.055 0 0 0.055" size="0.06" rgba="0.85 0.42 0.18 1" contype="0" conaffinity="0"/>
+          <geom type="capsule" fromto="0 0 0 0 -0.22 0" size="0.055" rgba="0.90 0.93 0.97 1" contype="0" conaffinity="0"/>
+          <body name="panda_b_link3" pos="0 -0.316 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+            <inertial pos="0.04 0 -0.08" mass="3.2" diaginertia="0.02 0.02 0.008"/>
+            <joint name="panda_b_joint3" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="1.2" armature="0.08"/>
+            <geom type="capsule" fromto="0 0 -0.12 0.0825 0 0" size="0.052" rgba="0.90 0.93 0.97 1" contype="0" conaffinity="0"/>
+            <site name="elbow_site_b" pos="0.04 0 0" size="0.015" rgba="0.85 0.42 0.18 1"/>
+            <body name="panda_b_link4" pos="0.0825 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+              <inertial pos="-0.04 0.12 0" mass="3.0" diaginertia="0.02 0.008 0.02"/>
+              <joint name="panda_b_joint4" type="hinge" axis="0 0 1" range="-3.0718 -0.0698" damping="1.2" armature="0.08"/>
+              <geom type="cylinder" fromto="0 0 -0.05 0 0 0.05" size="0.054" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+              <geom type="capsule" fromto="0 0 0 -0.0825 0.20 0" size="0.05" rgba="0.90 0.93 0.97 1" contype="0" conaffinity="0"/>
+              <body name="panda_b_link5" pos="-0.0825 0.384 0" quat="0.7071067811865476 -0.7071067811865476 0 0">
+                <inertial pos="0 0 -0.12" mass="2.2" diaginertia="0.015 0.015 0.005"/>
+                <joint name="panda_b_joint5" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="0.8" armature="0.05"/>
+                <geom type="capsule" fromto="0 0 -0.18 0 0 0" size="0.045" rgba="0.90 0.93 0.97 1" contype="0" conaffinity="0"/>
+                <body name="panda_b_link6" pos="0 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+                  <inertial pos="0.04 0 0" mass="1.5" diaginertia="0.005 0.005 0.004"/>
+                  <joint name="panda_b_joint6" type="hinge" axis="0 0 1" range="-0.0175 3.7525" damping="0.6" armature="0.04"/>
+                  <geom type="cylinder" fromto="0 0 -0.042 0 0 0.042" size="0.046" rgba="0.85 0.42 0.18 1" contype="0" conaffinity="0"/>
+                  <geom type="capsule" fromto="0 0 0 0.088 0 0" size="0.042" rgba="0.90 0.93 0.97 1" contype="0" conaffinity="0"/>
+                  <body name="panda_b_link7" pos="0.088 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+                    <inertial pos="0 0 0.10" mass="1.2" diaginertia="0.004 0.004 0.003"/>
+                    <joint name="panda_b_joint7" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="0.5" armature="0.03"/>
+                    <!-- Wrist flange & parallel-jaw Franka Hand -->
+                    <geom type="cylinder" fromto="0 0 0 0 0 0.107" size="0.04" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+                    <body name="panda_b_hand" pos="0 0 0.107" quat="0.9238795325112867 0 0 -0.3826834323650898">
+                      <geom type="box" pos="0 0 0.028" size="0.032 0.068 0.026" rgba="0.88 0.89 0.91 1" contype="0" conaffinity="0"/>
+                      <geom type="box" pos="0 +0.022 0.080" size="0.010 0.007 0.026" rgba="0.20 0.22 0.25 1" contype="0" conaffinity="0"/>
+                      <geom type="box" pos="0 -0.022 0.080" size="0.010 0.007 0.026" rgba="0.20 0.22 0.25 1" contype="0" conaffinity="0"/>
+                    </body>
+                    <!-- Exact analytical FK TCP site at z = 0.2104 m, yaw = -pi/4 -->
+                    <site name="ee_site_b" pos="0 0 0.2104" quat="0.9238795325112867 0 0 -0.3826834323650898" size="0.012" rgba="0.1 0.9 0.3 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Bimanual Peg-Carrier Yoke: Frame O is at the Peg Bottom Tip! -->
+    <body name="peg_object" pos="0 0 0.376371651" quat="1 0 0 0">
+      <freejoint name="peg_freejoint"/>
+      <inertial pos="0 0 0.085" mass="0.65" diaginertia="0.0042 0.0015 0.0038"/>
+      <!-- Precision machined cylindrical peg (radius = 20.0 mm, length = 110.0 mm) -->
+      <geom name="peg_shaft" type="cylinder" pos="0 0 0.055000" size="0.020000 0.055000"
+            rgba="0.94 0.76 0.20 1" friction="0.12 0.002 0.0001" condim="3" contype="1" conaffinity="1"/>
+      <!-- Crossbar yoke connecting the peg top to Arm A and Arm B grippers -->
+      <geom name="peg_riser" type="cylinder" fromto="0 0 0.110000 0 0 0.130000" size="0.015"
+            rgba="0.82 0.66 0.22 1" contype="0" conaffinity="0"/>
+      <geom name="peg_crossbar" type="capsule" fromto="0 -0.14059067 0.130000 0 0.14059067 0.130000"
+            size="0.013" rgba="0.86 0.70 0.24 1" contype="0" conaffinity="0"/>
+      <site name="object_site" pos="0 0 0" size="0.008" rgba="0.1 1 0.3 1"/>
+      <site name="grasp_site_a" pos="0 0.14059067 0.130000" size="0.010" rgba="0.2 0.6 1 1"/>
+      <site name="grasp_site_b" pos="0 -0.14059067 0.130000" size="0.010" rgba="1 0.5 0.2 1"/>
+    </body>
+
+    <!-- 48-Wedge Cylindrical Hole Fixture (clearance = 0.50 mm, 45-deg chamfer) -->
+    <body name="hole_fixture" pos="0 0 0.350000" quat="1 0 0 0">
+      <site name="hole_site" pos="0 0 0" size="0.010" rgba="1 0.2 0.2 1"/>
+      <geom name="hole_bottom" type="cylinder" pos="0 0 -0.081500" size="0.038500 0.010"
+            rgba="0.24 0.28 0.34 1" friction="0.15 0.002 0.0001"/>
+      <geom name="hole_pedestal" type="box" pos="0 0 -0.210750" size="0.085 0.085 0.139250"
+            rgba="0.20 0.23 0.28 1" contype="0" conaffinity="0"/>
+      <geom name="hole_wall_00" type="box" pos="0.0295000 0.0000000 -0.0365000" quat="1 0 0 0" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_00" type="box" pos="0.0233713 0.0000000 -0.0028713" quat="0.9238795325 0 0.3826834324 0" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_00" type="box" pos="0.0302500 0.0000000 -0.0007500" quat="1 0 0 0" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_01" type="box" pos="0.0292476 0.0038505 -0.0365000" quat="0.9978589232 0 0 0.0654031292" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_01" type="box" pos="0.0231714 0.0030506 -0.0028713" quat="0.9219014355 -0.025028694 0.3818640778 0.0604246125" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_01" type="box" pos="0.0299912 0.0039484 -0.0007500" quat="0.9978589232 0 0 0.0654031292" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_02" type="box" pos="0.0284948 0.0076352 -0.0365000" quat="0.9914448614 0 0 0.1305261922" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_02" type="box" pos="0.0225750 0.0060489 -0.0028713" quat="0.915975615 -0.0499502113 0.3794095226 0.1205904774" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_02" type="box" pos="0.0292193 0.0078293 -0.0007500" quat="0.9914448614 0 0 0.1305261922" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_03" type="box" pos="0.0272544 0.0112892 -0.0365000" quat="0.9807852804 0 0 0.195090322" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_03" type="box" pos="0.0215923 0.0089438 -0.0028713" quat="0.9061274464 -0.0746578341 0.3753302775 0.1802399555" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_03" type="box" pos="0.0279474 0.0115762 -0.0007500" quat="0.9807852804 0 0 0.195090322" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_04" type="box" pos="0.0255477 0.0147500 -0.0365000" quat="0.9659258263 0 0 0.2588190451" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_04" type="box" pos="0.0202402 0.0116857 -0.0028713" quat="0.8923991008 -0.0990457605 0.3696438106 0.2391176184" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_04" type="box" pos="0.0261973 0.0151250 -0.0007500" quat="0.9659258263 0 0 0.2588190451" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_05" type="box" pos="0.0234039 0.0179585 -0.0365000" quat="0.9469301295 0 0 0.3214394653" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_05" type="box" pos="0.0185417 0.0142276 -0.0028713" quat="0.8748493654 -0.1230095579 0.3623744722 0.2969713429" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_05" type="box" pos="0.0239989 0.0184150 -0.0007500" quat="0.9469301295 0 0 0.3214394653" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_06" type="box" pos="0.0208597 0.0208597 -0.0365000" quat="0.9238795325 0 0 0.3826834324" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_06" type="box" pos="0.0165260 0.0165260 -0.0028713" quat="0.8535533906 -0.1464466094 0.3535533906 0.3535533906" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_06" type="box" pos="0.0213900 0.0213900 -0.0007500" quat="0.9238795325 0 0 0.3826834324" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_07" type="box" pos="0.0179585 0.0234039 -0.0365000" quat="0.8968727415 0 0 0.4422886902" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_07" type="box" pos="0.0142276 0.0185417 -0.0028713" quat="0.8286023692 -0.1692565541 0.3432183391 0.4086214684" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_07" type="box" pos="0.0184150 0.0239989 -0.0007500" quat="0.8968727415 0 0 0.4422886902" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_08" type="box" pos="0.0147500 0.0255477 -0.0365000" quat="0.8660254038 0 0 0.5" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_08" type="box" pos="0.0116857 0.0202402 -0.0028713" quat="0.8001031452 -0.1913417162 0.331413574 0.4619397663" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_08" type="box" pos="0.0151250 0.0261973 -0.0007500" quat="0.8660254038 0 0 0.5" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_09" type="box" pos="0.0112892 0.0272544 -0.0365000" quat="0.8314696123 0 0 0.555570233" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_09" type="box" pos="0.0089438 0.0215923 -0.0028713" quat="0.7681777567 -0.2126075237 0.3181896451 0.5132799672" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_09" type="box" pos="0.0115762 0.0279474 -0.0007500" quat="0.8314696123 0 0 0.555570233" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_10" type="box" pos="0.0076352 0.0284948 -0.0365000" quat="0.7933533403 0 0 0.608761429" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_10" type="box" pos="0.0060489 0.0225750 -0.0028713" quat="0.7329629131 -0.2329629131 0.3036031793 0.5624222244" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_10" type="box" pos="0.0078293 0.0292193 -0.0007500" quat="0.7933533403 0 0 0.608761429" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_11" type="box" pos="0.0038505 0.0292476 -0.0365000" quat="0.7518398075 0 0 0.6593458151" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_11" type="box" pos="0.0030506 0.0231714 -0.0028713" quat="0.6946094099 -0.2523207196 0.2877166381 0.6091561034" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_11" type="box" pos="0.0039484 0.0299912 -0.0007500" quat="0.7518398075 0 0 0.6593458151" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_12" type="box" pos="0.0000000 0.0295000 -0.0365000" quat="0.7071067812 0 0 0.7071067812" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_12" type="box" pos="0.0000000 0.0233713 -0.0028713" quat="0.6532814824 -0.2705980501 0.2705980501 0.6532814824" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_12" type="box" pos="0.0000000 0.0302500 -0.0007500" quat="0.7071067812 0 0 0.7071067812" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_13" type="box" pos="-0.0038505 0.0292476 -0.0365000" quat="0.6593458151 0 0 0.7518398075" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_13" type="box" pos="-0.0030506 0.0231714 -0.0028713" quat="0.6091561034 -0.2877166381 0.2523207196 0.6946094099" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_13" type="box" pos="-0.0039484 0.0299912 -0.0007500" quat="0.6593458151 0 0 0.7518398075" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_14" type="box" pos="-0.0076352 0.0284948 -0.0365000" quat="0.608761429 0 0 0.7933533403" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_14" type="box" pos="-0.0060489 0.0225750 -0.0028713" quat="0.5624222244 -0.3036031793 0.2329629131 0.7329629131" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_14" type="box" pos="-0.0078293 0.0292193 -0.0007500" quat="0.608761429 0 0 0.7933533403" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_15" type="box" pos="-0.0112892 0.0272544 -0.0365000" quat="0.555570233 0 0 0.8314696123" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_15" type="box" pos="-0.0089438 0.0215923 -0.0028713" quat="0.5132799672 -0.3181896451 0.2126075237 0.7681777567" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_15" type="box" pos="-0.0115762 0.0279474 -0.0007500" quat="0.555570233 0 0 0.8314696123" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_16" type="box" pos="-0.0147500 0.0255477 -0.0365000" quat="0.5 0 0 0.8660254038" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_16" type="box" pos="-0.0116857 0.0202402 -0.0028713" quat="0.4619397663 -0.331413574 0.1913417162 0.8001031452" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_16" type="box" pos="-0.0151250 0.0261973 -0.0007500" quat="0.5 0 0 0.8660254038" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_17" type="box" pos="-0.0179585 0.0234039 -0.0365000" quat="0.4422886902 0 0 0.8968727415" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_17" type="box" pos="-0.0142276 0.0185417 -0.0028713" quat="0.4086214684 -0.3432183391 0.1692565541 0.8286023692" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_17" type="box" pos="-0.0184150 0.0239989 -0.0007500" quat="0.4422886902 0 0 0.8968727415" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_18" type="box" pos="-0.0208597 0.0208597 -0.0365000" quat="0.3826834324 0 0 0.9238795325" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_18" type="box" pos="-0.0165260 0.0165260 -0.0028713" quat="0.3535533906 -0.3535533906 0.1464466094 0.8535533906" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_18" type="box" pos="-0.0213900 0.0213900 -0.0007500" quat="0.3826834324 0 0 0.9238795325" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_19" type="box" pos="-0.0234039 0.0179585 -0.0365000" quat="0.3214394653 0 0 0.9469301295" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_19" type="box" pos="-0.0185417 0.0142276 -0.0028713" quat="0.2969713429 -0.3623744722 0.1230095579 0.8748493654" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_19" type="box" pos="-0.0239989 0.0184150 -0.0007500" quat="0.3214394653 0 0 0.9469301295" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_20" type="box" pos="-0.0255477 0.0147500 -0.0365000" quat="0.2588190451 0 0 0.9659258263" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_20" type="box" pos="-0.0202402 0.0116857 -0.0028713" quat="0.2391176184 -0.3696438106 0.0990457605 0.8923991008" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_20" type="box" pos="-0.0261973 0.0151250 -0.0007500" quat="0.2588190451 0 0 0.9659258263" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_21" type="box" pos="-0.0272544 0.0112892 -0.0365000" quat="0.195090322 0 0 0.9807852804" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_21" type="box" pos="-0.0215923 0.0089438 -0.0028713" quat="0.1802399555 -0.3753302775 0.0746578341 0.9061274464" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_21" type="box" pos="-0.0279474 0.0115762 -0.0007500" quat="0.195090322 0 0 0.9807852804" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_22" type="box" pos="-0.0284948 0.0076352 -0.0365000" quat="0.1305261922 0 0 0.9914448614" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_22" type="box" pos="-0.0225750 0.0060489 -0.0028713" quat="0.1205904774 -0.3794095226 0.0499502113 0.915975615" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_22" type="box" pos="-0.0292193 0.0078293 -0.0007500" quat="0.1305261922 0 0 0.9914448614" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_23" type="box" pos="-0.0292476 0.0038505 -0.0365000" quat="0.0654031292 0 0 0.9978589232" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_23" type="box" pos="-0.0231714 0.0030506 -0.0028713" quat="0.0604246125 -0.3818640778 0.025028694 0.9219014355" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_23" type="box" pos="-0.0299912 0.0039484 -0.0007500" quat="0.0654031292 0 0 0.9978589232" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_24" type="box" pos="-0.0295000 0.0000000 -0.0365000" quat="0 0 0 1" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_24" type="box" pos="-0.0233713 0.0000000 -0.0028713" quat="0 0.3826834324 0 -0.9238795325" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_24" type="box" pos="-0.0302500 0.0000000 -0.0007500" quat="0 0 0 1" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_25" type="box" pos="-0.0292476 -0.0038505 -0.0365000" quat="0.0654031292 0 0 -0.9978589232" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_25" type="box" pos="-0.0231714 -0.0030506 -0.0028713" quat="0.0604246125 0.3818640778 0.025028694 -0.9219014355" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_25" type="box" pos="-0.0299912 -0.0039484 -0.0007500" quat="0.0654031292 0 0 -0.9978589232" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_26" type="box" pos="-0.0284948 -0.0076352 -0.0365000" quat="0.1305261922 0 0 -0.9914448614" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_26" type="box" pos="-0.0225750 -0.0060489 -0.0028713" quat="0.1205904774 0.3794095226 0.0499502113 -0.915975615" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_26" type="box" pos="-0.0292193 -0.0078293 -0.0007500" quat="0.1305261922 0 0 -0.9914448614" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_27" type="box" pos="-0.0272544 -0.0112892 -0.0365000" quat="0.195090322 0 0 -0.9807852804" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_27" type="box" pos="-0.0215923 -0.0089438 -0.0028713" quat="0.1802399555 0.3753302775 0.0746578341 -0.9061274464" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_27" type="box" pos="-0.0279474 -0.0115762 -0.0007500" quat="0.195090322 0 0 -0.9807852804" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_28" type="box" pos="-0.0255477 -0.0147500 -0.0365000" quat="0.2588190451 0 0 -0.9659258263" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_28" type="box" pos="-0.0202402 -0.0116857 -0.0028713" quat="0.2391176184 0.3696438106 0.0990457605 -0.8923991008" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_28" type="box" pos="-0.0261973 -0.0151250 -0.0007500" quat="0.2588190451 0 0 -0.9659258263" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_29" type="box" pos="-0.0234039 -0.0179585 -0.0365000" quat="0.3214394653 0 0 -0.9469301295" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_29" type="box" pos="-0.0185417 -0.0142276 -0.0028713" quat="0.2969713429 0.3623744722 0.1230095579 -0.8748493654" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_29" type="box" pos="-0.0239989 -0.0184150 -0.0007500" quat="0.3214394653 0 0 -0.9469301295" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_30" type="box" pos="-0.0208597 -0.0208597 -0.0365000" quat="0.3826834324 0 0 -0.9238795325" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_30" type="box" pos="-0.0165260 -0.0165260 -0.0028713" quat="0.3535533906 0.3535533906 0.1464466094 -0.8535533906" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_30" type="box" pos="-0.0213900 -0.0213900 -0.0007500" quat="0.3826834324 0 0 -0.9238795325" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_31" type="box" pos="-0.0179585 -0.0234039 -0.0365000" quat="0.4422886902 0 0 -0.8968727415" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_31" type="box" pos="-0.0142276 -0.0185417 -0.0028713" quat="0.4086214684 0.3432183391 0.1692565541 -0.8286023692" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_31" type="box" pos="-0.0184150 -0.0239989 -0.0007500" quat="0.4422886902 0 0 -0.8968727415" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_32" type="box" pos="-0.0147500 -0.0255477 -0.0365000" quat="0.5 0 0 -0.8660254038" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_32" type="box" pos="-0.0116857 -0.0202402 -0.0028713" quat="0.4619397663 0.331413574 0.1913417162 -0.8001031452" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_32" type="box" pos="-0.0151250 -0.0261973 -0.0007500" quat="0.5 0 0 -0.8660254038" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_33" type="box" pos="-0.0112892 -0.0272544 -0.0365000" quat="0.555570233 0 0 -0.8314696123" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_33" type="box" pos="-0.0089438 -0.0215923 -0.0028713" quat="0.5132799672 0.3181896451 0.2126075237 -0.7681777567" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_33" type="box" pos="-0.0115762 -0.0279474 -0.0007500" quat="0.555570233 0 0 -0.8314696123" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_34" type="box" pos="-0.0076352 -0.0284948 -0.0365000" quat="0.608761429 0 0 -0.7933533403" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_34" type="box" pos="-0.0060489 -0.0225750 -0.0028713" quat="0.5624222244 0.3036031793 0.2329629131 -0.7329629131" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_34" type="box" pos="-0.0078293 -0.0292193 -0.0007500" quat="0.608761429 0 0 -0.7933533403" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_35" type="box" pos="-0.0038505 -0.0292476 -0.0365000" quat="0.6593458151 0 0 -0.7518398075" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_35" type="box" pos="-0.0030506 -0.0231714 -0.0028713" quat="0.6091561034 0.2877166381 0.2523207196 -0.6946094099" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_35" type="box" pos="-0.0039484 -0.0299912 -0.0007500" quat="0.6593458151 0 0 -0.7518398075" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_36" type="box" pos="-0.0000000 -0.0295000 -0.0365000" quat="0.7071067812 0 0 -0.7071067812" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_36" type="box" pos="-0.0000000 -0.0233713 -0.0028713" quat="0.6532814824 0.2705980501 0.2705980501 -0.6532814824" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_36" type="box" pos="-0.0000000 -0.0302500 -0.0007500" quat="0.7071067812 0 0 -0.7071067812" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_37" type="box" pos="0.0038505 -0.0292476 -0.0365000" quat="0.7518398075 0 0 -0.6593458151" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_37" type="box" pos="0.0030506 -0.0231714 -0.0028713" quat="0.6946094099 0.2523207196 0.2877166381 -0.6091561034" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_37" type="box" pos="0.0039484 -0.0299912 -0.0007500" quat="0.7518398075 0 0 -0.6593458151" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_38" type="box" pos="0.0076352 -0.0284948 -0.0365000" quat="0.7933533403 0 0 -0.608761429" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_38" type="box" pos="0.0060489 -0.0225750 -0.0028713" quat="0.7329629131 0.2329629131 0.3036031793 -0.5624222244" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_38" type="box" pos="0.0078293 -0.0292193 -0.0007500" quat="0.7933533403 0 0 -0.608761429" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_39" type="box" pos="0.0112892 -0.0272544 -0.0365000" quat="0.8314696123 0 0 -0.555570233" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_39" type="box" pos="0.0089438 -0.0215923 -0.0028713" quat="0.7681777567 0.2126075237 0.3181896451 -0.5132799672" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_39" type="box" pos="0.0115762 -0.0279474 -0.0007500" quat="0.8314696123 0 0 -0.555570233" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_40" type="box" pos="0.0147500 -0.0255477 -0.0365000" quat="0.8660254038 0 0 -0.5" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_40" type="box" pos="0.0116857 -0.0202402 -0.0028713" quat="0.8001031452 0.1913417162 0.331413574 -0.4619397663" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_40" type="box" pos="0.0151250 -0.0261973 -0.0007500" quat="0.8660254038 0 0 -0.5" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_41" type="box" pos="0.0179585 -0.0234039 -0.0365000" quat="0.8968727415 0 0 -0.4422886902" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_41" type="box" pos="0.0142276 -0.0185417 -0.0028713" quat="0.8286023692 0.1692565541 0.3432183391 -0.4086214684" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_41" type="box" pos="0.0184150 -0.0239989 -0.0007500" quat="0.8968727415 0 0 -0.4422886902" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_42" type="box" pos="0.0208597 -0.0208597 -0.0365000" quat="0.9238795325 0 0 -0.3826834324" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_42" type="box" pos="0.0165260 -0.0165260 -0.0028713" quat="0.8535533906 0.1464466094 0.3535533906 -0.3535533906" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_42" type="box" pos="0.0213900 -0.0213900 -0.0007500" quat="0.9238795325 0 0 -0.3826834324" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_43" type="box" pos="0.0234039 -0.0179585 -0.0365000" quat="0.9469301295 0 0 -0.3214394653" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_43" type="box" pos="0.0185417 -0.0142276 -0.0028713" quat="0.8748493654 0.1230095579 0.3623744722 -0.2969713429" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_43" type="box" pos="0.0239989 -0.0184150 -0.0007500" quat="0.9469301295 0 0 -0.3214394653" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_44" type="box" pos="0.0255477 -0.0147500 -0.0365000" quat="0.9659258263 0 0 -0.2588190451" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_44" type="box" pos="0.0202402 -0.0116857 -0.0028713" quat="0.8923991008 0.0990457605 0.3696438106 -0.2391176184" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_44" type="box" pos="0.0261973 -0.0151250 -0.0007500" quat="0.9659258263 0 0 -0.2588190451" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_45" type="box" pos="0.0272544 -0.0112892 -0.0365000" quat="0.9807852804 0 0 -0.195090322" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_45" type="box" pos="0.0215923 -0.0089438 -0.0028713" quat="0.9061274464 0.0746578341 0.3753302775 -0.1802399555" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_45" type="box" pos="0.0279474 -0.0115762 -0.0007500" quat="0.9807852804 0 0 -0.195090322" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_46" type="box" pos="0.0284948 -0.0076352 -0.0365000" quat="0.9914448614 0 0 -0.1305261922" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_46" type="box" pos="0.0225750 -0.0060489 -0.0028713" quat="0.915975615 0.0499502113 0.3794095226 -0.1205904774" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_46" type="box" pos="0.0292193 -0.0078293 -0.0007500" quat="0.9914448614 0 0 -0.1305261922" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+      <geom name="hole_wall_47" type="box" pos="0.0292476 -0.0038505 -0.0365000" quat="0.9978589232 0 0 -0.0654031292" size="0.009000 0.002523 0.035000" rgba="0.34 0.39 0.46 1" friction="0.12 0.002 0.0001" condim="3"/>
+      <geom name="hole_chamfer_47" type="box" pos="0.0231714 -0.0030506 -0.0028713" quat="0.9219014355 0.025028694 0.3818640778 -0.0604246125" size="0.003000 0.002523 0.001061" rgba="0.46 0.53 0.62 1" friction="0.10 0.002 0.0001" condim="3"/>
+      <geom name="hole_rim_47" type="box" pos="0.0299912 -0.0039484 -0.0007500" quat="0.9978589232 0 0 -0.0654031292" size="0.008250 0.002523 0.000750" rgba="0.30 0.35 0.42 1" friction="0.45 0.005 0.0002" condim="3"/>
+    </body>
+  </worldbody>
+
+  <equality>
+    <weld name="grasp_a" body1="panda_a_link7" body2="peg_object" relpose="0.0994126141 -0.0994126141 0.3404 0 0.3826834324 -0.9238795325 0" solref="0.004 1.0" solimp="0.95 0.99 0.001"/>
+    <weld name="grasp_b" body1="panda_b_link7" body2="peg_object" relpose="0.0994126141 -0.0994126141 0.3404 0 0.9238795325 0.3826834324 0" solref="0.004 1.0" solimp="0.95 0.99 0.001"/>
+  </equality>
+
+  <actuator>
+    <!-- Torque actuators for Panda A -->
+    <motor name="tau_a_1" joint="panda_a_joint1" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_2" joint="panda_a_joint2" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_3" joint="panda_a_joint3" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_4" joint="panda_a_joint4" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_5" joint="panda_a_joint5" ctrlrange="-12 12" gear="1"/>
+    <motor name="tau_a_6" joint="panda_a_joint6" ctrlrange="-12 12" gear="1"/>
+    <motor name="tau_a_7" joint="panda_a_joint7" ctrlrange="-12 12" gear="1"/>
+    <!-- Torque actuators for Panda B -->
+    <motor name="tau_b_1" joint="panda_b_joint1" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_b_2" joint="panda_b_joint2" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_b_3" joint="panda_b_joint3" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_b_4" joint="panda_b_joint4" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_b_5" joint="panda_b_joint5" ctrlrange="-12 12" gear="1"/>
+    <motor name="tau_b_6" joint="panda_b_joint6" ctrlrange="-12 12" gear="1"/>
+    <motor name="tau_b_7" joint="panda_b_joint7" ctrlrange="-12 12" gear="1"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 -0.55 0 -2.15 0 1.6 0.78539816 0 -0.55 0 -2.15 0 1.6 0.78539816 0 0 0.376371651 1 0 0 0"/>
+  </keyframe>
+</mujoco>

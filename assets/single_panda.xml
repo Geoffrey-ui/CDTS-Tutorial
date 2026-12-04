@@ -1,0 +1,89 @@
+<mujoco model="single_panda_lab01">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.001" gravity="0 0 -9.81" integrator="implicitfast"/>
+
+  <visual>
+    <headlight diffuse="0.7 0.7 0.7" ambient="0.35 0.35 0.38" specular="0.2 0.2 0.2"/>
+    <rgba haze="0.12 0.14 0.18 1"/>
+    <global azimuth="135" elevation="-22"/>
+  </visual>
+
+  <asset>
+    <texture type="skybox" builtin="gradient" rgb1="0.16 0.20 0.26" rgb2="0.06 0.08 0.11" width="512" height="512"/>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.22 0.25 0.30" rgb2="0.17 0.20 0.24"/>
+    <material name="grid_mat" texture="grid" texrepeat="6 6" reflectance="0.08"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0.6 -0.6 1.8" dir="-0.3 0.3 -1" directional="true" diffuse="0.8 0.8 0.8"/>
+    <geom name="floor" type="plane" size="1.5 1.5 0.05" material="grid_mat" contype="0" conaffinity="0"/>
+    <!-- 7-DOF Franka Emika Panda (A) - Exact Craig Modified DH Chain -->
+    <body name="panda_a_link0" pos="0 0 0" quat="1 0 0 0">
+      <geom name="panda_a_base_pedestal" type="cylinder" fromto="0 0 0 0 0 0.14" size="0.075" rgba="0.22 0.24 0.27 1" contype="0" conaffinity="0"/>
+      <geom name="panda_a_link0_col" type="capsule" fromto="0 0 0.12 0 0 0.333" size="0.062" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+      <body name="panda_a_link1" pos="0 0 0.333" quat="1 0 0 0">
+        <inertial pos="0 -0.03 -0.07" mass="4.0" diaginertia="0.03 0.03 0.01"/>
+        <joint name="panda_a_joint1" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="1.5" armature="0.1"/>
+        <geom type="sphere" pos="0 0 0" size="0.064" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+        <geom type="capsule" fromto="0 0 -0.10 0 0 0" size="0.058" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+        <body name="panda_a_link2" pos="0 0 0" quat="0.7071067811865476 -0.7071067811865476 0 0">
+          <inertial pos="0 -0.10 0" mass="3.5" diaginertia="0.025 0.01 0.025"/>
+          <joint name="panda_a_joint2" type="hinge" axis="0 0 1" range="-1.7628 1.7628" damping="1.5" armature="0.1"/>
+          <geom type="cylinder" fromto="0 0 -0.055 0 0 0.055" size="0.06" rgba="0.18 0.48 0.82 1" contype="0" conaffinity="0"/>
+          <geom type="capsule" fromto="0 0 0 0 -0.22 0" size="0.055" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+          <body name="panda_a_link3" pos="0 -0.316 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+            <inertial pos="0.04 0 -0.08" mass="3.2" diaginertia="0.02 0.02 0.008"/>
+            <joint name="panda_a_joint3" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="1.2" armature="0.08"/>
+            <geom type="capsule" fromto="0 0 -0.12 0.0825 0 0" size="0.052" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+            <site name="elbow_site_a" pos="0.04 0 0" size="0.015" rgba="0.18 0.48 0.82 1"/>
+            <body name="panda_a_link4" pos="0.0825 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+              <inertial pos="-0.04 0.12 0" mass="3.0" diaginertia="0.02 0.008 0.02"/>
+              <joint name="panda_a_joint4" type="hinge" axis="0 0 1" range="-3.0718 -0.0698" damping="1.2" armature="0.08"/>
+              <geom type="cylinder" fromto="0 0 -0.05 0 0 0.05" size="0.054" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+              <geom type="capsule" fromto="0 0 0 -0.0825 0.20 0" size="0.05" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+              <body name="panda_a_link5" pos="-0.0825 0.384 0" quat="0.7071067811865476 -0.7071067811865476 0 0">
+                <inertial pos="0 0 -0.12" mass="2.2" diaginertia="0.015 0.015 0.005"/>
+                <joint name="panda_a_joint5" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="0.8" armature="0.05"/>
+                <geom type="capsule" fromto="0 0 -0.18 0 0 0" size="0.045" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+                <body name="panda_a_link6" pos="0 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+                  <inertial pos="0.04 0 0" mass="1.5" diaginertia="0.005 0.005 0.004"/>
+                  <joint name="panda_a_joint6" type="hinge" axis="0 0 1" range="-0.0175 3.7525" damping="0.6" armature="0.04"/>
+                  <geom type="cylinder" fromto="0 0 -0.042 0 0 0.042" size="0.046" rgba="0.18 0.48 0.82 1" contype="0" conaffinity="0"/>
+                  <geom type="capsule" fromto="0 0 0 0.088 0 0" size="0.042" rgba="0.93 0.94 0.96 1" contype="0" conaffinity="0"/>
+                  <body name="panda_a_link7" pos="0.088 0 0" quat="0.7071067811865476 0.7071067811865476 0 0">
+                    <inertial pos="0 0 0.10" mass="1.2" diaginertia="0.004 0.004 0.003"/>
+                    <joint name="panda_a_joint7" type="hinge" axis="0 0 1" range="-2.8973 2.8973" damping="0.5" armature="0.03"/>
+                    <!-- Wrist flange & parallel-jaw Franka Hand -->
+                    <geom type="cylinder" fromto="0 0 0 0 0 0.107" size="0.04" rgba="0.25 0.27 0.30 1" contype="0" conaffinity="0"/>
+                    <body name="panda_a_hand" pos="0 0 0.107" quat="0.9238795325112867 0 0 -0.3826834323650898">
+                      <geom type="box" pos="0 0 0.028" size="0.032 0.068 0.026" rgba="0.88 0.89 0.91 1" contype="0" conaffinity="0"/>
+                      <geom type="box" pos="0 +0.022 0.080" size="0.010 0.007 0.026" rgba="0.20 0.22 0.25 1" contype="0" conaffinity="0"/>
+                      <geom type="box" pos="0 -0.022 0.080" size="0.010 0.007 0.026" rgba="0.20 0.22 0.25 1" contype="0" conaffinity="0"/>
+                    </body>
+                    <!-- Exact analytical FK TCP site at z = 0.2104 m, yaw = -pi/4 -->
+                    <site name="ee_site_a" pos="0 0 0.2104" quat="0.9238795325112867 0 0 -0.3826834323650898" size="0.012" rgba="0.1 0.9 0.3 1"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <!-- Torque actuators for Panda A -->
+    <motor name="tau_a_1" joint="panda_a_joint1" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_2" joint="panda_a_joint2" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_3" joint="panda_a_joint3" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_4" joint="panda_a_joint4" ctrlrange="-87 87" gear="1"/>
+    <motor name="tau_a_5" joint="panda_a_joint5" ctrlrange="-12 12" gear="1"/>
+    <motor name="tau_a_6" joint="panda_a_joint6" ctrlrange="-12 12" gear="1"/>
+    <motor name="tau_a_7" joint="panda_a_joint7" ctrlrange="-12 12" gear="1"/>
+  </actuator>
+
+  <keyframe>
+    <key name="home" qpos="0 -0.55 0 -2.15 0 1.6 0.78539816"/>
+  </keyframe>
+</mujoco>

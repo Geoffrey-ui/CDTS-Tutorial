@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bimanual-geometry-lab"
+version = "1.0.0"
+description = "An undergraduate codebase journey into Dual Quaternions, CGA, CDTS, Manifolds, and Optimal Control."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+    "matplotlib>=3.7",
+    "plotly>=5.15",
+    "mujoco>=3.1",
+    "pytest>=7.4",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bimanual_lab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src", "."]
+addopts = "-ra -q"
